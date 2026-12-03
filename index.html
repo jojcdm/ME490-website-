@@ -72,6 +72,8 @@ section.sec .wrap{position:relative}
 .block{margin:48px 0 0}
 .gallery{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .gallery.one{grid-template-columns:1fr}
+.subsec{margin-top:72px}
+.subsec h3{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0;padding-top:20px;border-top:1px solid var(--black)}
 .gallery figure{margin:0;position:relative}
 .gallery img,.card img{filter:grayscale(1) contrast(1.1);transition:filter .3s}
 .gallery figure:hover img,.card:hover img{filter:none}
@@ -339,6 +341,21 @@ td .ctl.x{margin:0}
       });
       w.appendChild(cl);
     }
+    (s.subsections||[]).forEach(function(sub,k){
+      var sp = p+".subsections."+k, sw = el("div","subsec");
+      sw.appendChild(T("h3","",sp+".heading"));
+      if (sub.intro != null) sw.appendChild(paragraphs(sp+".intro","intro"));
+      if (sub.images && sub.images.length){
+        var g = el("div","block gallery"+(sub.images.length===1?" one":""));
+        sub.images.forEach(function(_,j){
+          var f = imageFigure(sp+".images."+j+".src", sp+".images."+j+".caption");
+          f.appendChild(ctl("× Remove", function(){ sub.images.splice(j,1); changed(true); }, "x imgctl rm"));
+          g.appendChild(f);
+        });
+        sw.appendChild(g);
+      }
+      w.appendChild(sw);
+    });
     sec.appendChild(w);
     return sec;
   }

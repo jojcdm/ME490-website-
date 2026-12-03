@@ -14,7 +14,7 @@ window.PORTFOLIO = {
       "Computer vision",
       "Electromagnet gripper",
       "Raspberry Pi 5",
-      "Magnetic conveyor",
+      "Magnetic belt conveyor",
       "3D printed"
     ],
     "heroImage": "images/demo-poster.jpg",
@@ -90,7 +90,7 @@ window.PORTFOLIO = {
       "cards": [
         {
           "title": "1 · Collect",
-          "text": "A cleated belt conveyor with 33 neodymium magnets lifts steel parts off the floor and drops them onto the pick plate."
+          "text": "A magnetic roller at the floor pulls steel parts onto a cleated TPU belt, which carries them up and drops them onto the pick plate."
         },
         {
           "title": "2 · See",
@@ -117,8 +117,113 @@ window.PORTFOLIO = {
       ]
     },
     {
+      "id": "conveyor",
+      "kicker": "03 · Conveyor",
+      "title": "A magnet grabs, the belt lifts, the top lets go",
+      "intro": "The conveyor is how MP-340 gets parts off the floor. Two 2-inch rollers sit between the front wedges, with one printed TPU belt wrapped round them. The bottom roller is magnetic and driven by a gear motor. The top roller has no magnets, so a part is held only until it reaches the top, then it drops onto the pick plate.",
+      "stats": [
+        {
+          "value": "~42°",
+          "label": "belt incline, floor to plate"
+        },
+        {
+          "value": "6",
+          "label": "cleats, 10 mm tall"
+        },
+        {
+          "value": "489 mm",
+          "label": "belt loop (19.25 in)"
+        },
+        {
+          "value": "2–5 : 1",
+          "label": "swappable gear reduction"
+        }
+      ],
+      "cards": [
+        {
+          "title": "1 · Grab",
+          "text": "As the robot drives forward, the bottom roller passes just above the floor. Magnet bars set flush in its surface pull steel parts up against the belt."
+        },
+        {
+          "title": "2 · Lift",
+          "text": "The belt climbs about 42° toward the back of the robot. Six 10 mm cleats hold each part on the slope, so it doesn't slide back once it leaves the magnets."
+        },
+        {
+          "title": "3 · Release",
+          "text": "The top roller has no magnets. As the belt turns over it, the part falls off onto the backlit pick plate, where the camera can see it."
+        },
+        {
+          "title": "4 · Drive",
+          "text": "A gear motor turns a small pinion that meshes with a 66-tooth gear built into the bottom roller. Swapping the pinion (13 to 33 teeth) sets the belt speed."
+        }
+      ],
+      "table": {
+        "head": [
+          "Part",
+          "Design",
+          "Why"
+        ],
+        "rows": [
+          [
+            "Bottom roller",
+            "Ø50.8 mm drum with Ø66.8 mm flanges; magnet bars in 12 slots flush with the surface; 66-tooth gear and a D-shaped motor socket",
+            "Grabs parts at the floor and drives the belt"
+          ],
+          [
+            "Top roller",
+            "Same drum and flanges, no magnets, on 8 mm shafts and 608 bearings",
+            "Lets parts go at the top"
+          ],
+          [
+            "Belt",
+            "One printed TPU loop: 1.6 mm (1/16 in) thick, 95.5 mm wide, 489 mm round the middle, 6 cleats 10 mm tall",
+            "Flexes round a 2 in roller; fits between the 97 mm flanges without rubbing"
+          ],
+          [
+            "Tension",
+            "Top roller slides in a 15 mm slot; a printed spacer holds it 8.7 mm up",
+            "No screw to reach; the same tension every time"
+          ],
+          [
+            "Layout",
+            "Rollers 162 mm apart, centre to centre, in the 110 mm channel between the wedges",
+            "Short, steep path from the floor to the plate"
+          ]
+        ]
+      },
+      "images": [
+        {
+          "src": "images/conveyor-diagram.jpg",
+          "caption": "Side view of the conveyor, drawn to scale from the CAD model, showing where a part is grabbed, lifted and released. Inset: the conveyor on the finished robot, with the red TPU belt, printed cleats and the gear teeth on the bottom roller."
+        }
+      ],
+      "lists": [
+        {
+          "heading": "Design refinements",
+          "items": [
+            "Magnet bars set flush with the roller surface for full holding force through the belt",
+            "Centred magnets and flanges on both rollers keep the belt tracking straight",
+            "Shaft fits and a D-shaped motor socket sized from measured parts",
+            "66-tooth roller gear with swappable pinions sets a controlled belt speed",
+            "One solid TPU belt with printed-in cleats, after rubber and printed-link versions",
+            "Printed spacers set the top roller, so there is no hard-to-reach tension screw"
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "label": "Why magnets only at the bottom?",
+          "text": "The pull is needed at the floor, where parts have to be picked up, and not at the top, where they have to let go. With magnets only in the bottom roller, the cleats do the lifting and the part falls free over the top roller."
+        },
+        {
+          "label": "Why a printed TPU belt?",
+          "text": "One flexible loop with the cleats printed in has no joints to fail, bends round a 2-inch roller, and is sized exactly to sit between the roller flanges."
+        }
+      ]
+    },
+    {
       "id": "mechanical",
-      "kicker": "03 · Mechanical design",
+      "kicker": "04 · Mechanical design",
       "title": "",
       "images": [
         {
@@ -156,7 +261,7 @@ window.PORTFOLIO = {
           "items": [
             "340 mm round back half plus a front with two \"wedges\" around a 110 mm conveyor channel",
             "Overall 482 × 420 × 304 mm, two drive wheels and a swivel caster",
-            "Conveyor: fixed magnet core inside a turning drum. Magnetic-force model: 4–12× the part's weight at the floor, under 1× at the top so parts let go",
+            "Conveyor: magnetic, gear-driven bottom roller and a plain top roller, with a one-piece printed TPU belt (see 03 · Conveyor)",
             "Backlit 3 mm opal acrylic pick plate so parts look like black silhouettes",
             "Every part prints without supports; M3 heat-set inserts throughout"
           ]
@@ -167,11 +272,30 @@ window.PORTFOLIO = {
           "label": "Collision checking",
           "text": "The arm's planned paths, 11,592 poses, were checked against the full robot model before printing. Tightest gap: 3 mm over the conveyor belt."
         }
+      ],
+      "subsections": [
+        {
+          "heading": "Design iterations",
+          "images": [
+            {
+              "src": "images/belt-iterations.jpg",
+              "caption": "Belt development, left to right: plain rubber sheet, rubber with 3D-printed PLA cleats, rubber with TPU cleats, a fully printed TPU belt, and the final thinner fully printed TPU belt used on the robot."
+            },
+            {
+              "src": "images/drum-iterations.jpg",
+              "caption": "Drum iterations: diameter and length changed to fit the chassis, ending in the final drum with slots that hold the magnets (far right)."
+            },
+            {
+              "src": "images/wedge-iterations.jpg",
+              "caption": "Three versions of the left chassis wedge, adding bin compartments and more room for the electronics. Not shown: the final version, with more ergonomic bins and removable boxes that sit inside them so emptying is easy."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "electronics",
-      "kicker": "04 · Electronics",
+      "kicker": "05 · Electronics",
       "title": "One computer, two servo systems, one magnet, one microcontroller",
       "table": {
         "head": [
@@ -235,7 +359,7 @@ window.PORTFOLIO = {
     },
     {
       "id": "software",
-      "kicker": "05 · Software and computer vision",
+      "kicker": "06 · Software and computer vision",
       "title": "From camera pixels to a part in the right bin",
       "images": [
         {
@@ -294,7 +418,7 @@ window.PORTFOLIO = {
     },
     {
       "id": "process",
-      "kicker": "06 · Design process",
+      "kicker": "07 · Design process",
       "title": "Design, build, test, repeat",
       "intro": "Most parts were written as parametric code (OpenSCAD and Python), so changing one number rebuilt the part, and a script checked every revision for collisions before printing. The back chassis went through five revisions in about two weeks.",
       "cards": [
@@ -332,7 +456,7 @@ window.PORTFOLIO = {
     },
     {
       "id": "testing",
-      "kicker": "07 · Testing",
+      "kicker": "08 · Testing",
       "title": "Verified at every stage",
       "images": [
         {
@@ -356,7 +480,7 @@ window.PORTFOLIO = {
     },
     {
       "id": "results",
-      "kicker": "08 · Results",
+      "kicker": "09 · Results",
       "title": "It works: fully automatic sorting",
       "intro": "MP-340 picks and sorts loose steel fasteners fully automatically, and starts sorting on its own at power-on.",
       "stats": [
@@ -453,7 +577,7 @@ window.PORTFOLIO = {
           ],
           [
             "Conveyor",
-            "80 mm belt, 33 N52 magnets, cleats every 30 mm"
+            "TPU belt 95.5 × 1.6 mm, 489 mm loop, 6 cleats; 2 in rollers; magnetic, gear-driven bottom roller"
           ],
           [
             "Obstacle sensing",

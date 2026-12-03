@@ -38,6 +38,8 @@ How content.js is laid out:
      images    pictures:              { "src": "images/x.jpg", "caption": "..." }
      lists     bullet lists:          { "heading": "...", "items": ["...", "..."] }
      callouts  black boxes:           { "label": "...", "text": "..." }
+     subsections  a small heading with its own pictures, at the end of the
+               section: { "heading": "...", "images": [ {...}, {...} ] }
 
 Rules so nothing breaks:
   - Keep the quotes around every piece of text.
